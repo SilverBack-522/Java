@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Resultado</title>
+</head>
+<body>
+  <h1>Resultado</h1>
+
+  <p><b>Origen:</b> <span th:text="${cotizacion.origen}"></span></p>
+  <p><b>Destino:</b> <span th:text="${cotizacion.destino}"></span></p>
+  <p><b>Peso:</b> <span th:text="${cotizacion.pesoKg}"></span> kg</p>
+  <p><b>Prueba:</b> <span th:text="${cotizacion.empresa}"></span></p>
+  <p><b>Prioridad:</b> <span th:text="${cotizacion.prioridad}"></span></p>
+  <p><b>Seguro:</b> <span th:text="${cotizacion.seguro}"></span></p>
+
+  <h2>Desglose (COP)</h2>
+  <p><b>Base:</b> <span th:text="${cotizacion.base}"></span></p>
+  <p><b>Por peso:</b> <span th:text="${cotizacion.porPeso}"></span></p>
+  <p><b>Recargo:</b> <span th:text="${cotizacion.recargo}"></span></p>
+  <p><b>Seguro:</b> <span th:text="${cotizacion.valorSeguro}"></span></p>
+
+  <h2>Total (COP)</h2>
+  <p th:text="${cotizacion.total}"></p>
+
+  <p><a href="/">Nueva cotización</a></p>
+</body>
+</html>

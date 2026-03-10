@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Cotizador de Envíos</title>
+</head>
+<body>
+  <h1>Cotizador de Envíos (Versión 0)</h1>
+  <p>Esta pantalla es intencionalmente simple. El ejercicio del estudiante es refactorizar el proyecto aplicando POO.</p>
+
+  <form method="post" action="/cotizar">
+    <label>Origen</label><br/>
+    <input name="origen" required maxlength="60"><br/><br/>
+
+    <label>Destino</label><br/>
+    <input name="destino" required maxlength="60"><br/><br/>
+
+    <label>Peso (kg)</label><br/>
+    <input name="pesoKg" type="number" step="0.1" min="0.1" required><br/><br/>
+    
+    <label>Empresa</label><br/>
+    <input name="empresa" required maxlength="60"><br/><br/>
+
+    <label>Prioridad</label><br/>
+    <select name="prioridad">
+      <option value="NORMAL">NORMAL</option>
+      <option value="EXPRESS">EXPRESS</option>
+    </select><br/><br/>
+
+    <label>
+      <input type="checkbox" name="seguro" value="true">
+      Incluir seguro
+    </label><br/><br/>
+
+    <button type="submit">Cotizar</button>
+  </form>
+</body>
+</html>
