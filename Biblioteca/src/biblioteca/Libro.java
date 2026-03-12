@@ -1,0 +1,82 @@
+public class Libro {
+    private int id;
+    private String titulo;
+    private String autor;
+    private String isbn;
+    private boolean disponible;
+
+    public Libro() {
+        this(0, "", "", "", true);
+    }
+
+    public Libro(int id, String titulo) {
+        this(id, titulo, "", "", true);
+    }
+
+    public Libro(int id, String titulo, String autor, String isbn, boolean disponible) {
+        this.id = id;
+        this.titulo = titulo;
+        this.autor = autor;
+        this.isbn = isbn;
+        this.disponible = disponible;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public void setAutor(String autor) {
+        this.autor = autor;
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
+
+    public void actualizarDisponibilidad(boolean disponible) {
+        this.disponible = disponible;
+    }
+
+    public void actualizarDisponibilidad(boolean disponible, String motivo) {
+        this.disponible = disponible;
+        System.out.println("Cambio de disponibilidad registrado. Motivo: " + motivo);
+    }
+
+    public String mostrarInformacion() {
+        return "Libro{id=" + id + ", titulo='" + titulo + "', autor='" + autor
+                + "', isbn='" + isbn + "', disponible=" + (disponible ? "SI" : "NO") + "}";
+    }
+
+    @Override
+    public String toString() {
+        return mostrarInformacion();
+    }
+}
