@@ -1,5 +1,5 @@
-import java.util.Scanner;
 
+import java.util.Scanner;
 public class GestionBiblioteca {
     private Scanner scanner = new Scanner(System.in);
 
@@ -16,7 +16,7 @@ public class GestionBiblioteca {
     private int agregarLibro(Libro libro){
         int pos = -1;
         for (int i = 0; i<listaLibro.length; i++){
-            if (listaLibro[1] == null){
+            if (listaLibro[i] == null){
                 listaLibro[i] = libro;
                 pos = i;
             }
@@ -27,6 +27,66 @@ public class GestionBiblioteca {
         int pos = -1;
         for (int i = 0 ; i<listaLibro.length; i++){
         if(listaLibro[i].getId() == id){
+            return i;
+        }
+    }
+        return pos;
+    }
+    
+    private int agregarLector(Lector lector){
+        int pos = -1;
+        for (int i = 0; i<listaLector.length; i++){
+            if (listaLector[i] == null){
+                listaLector[i] = lector;
+                pos = i;
+            }
+        }
+        return pos;
+    }
+    private int consultarLector(int id){
+        int pos = -1;
+        for (int i = 0 ; i<listaLector.length; i++){
+        if(listaLector[i].getId() == id){
+            return i;
+        }
+    }
+        return pos;
+    }
+    
+    private int agregarPrestamo(Prestamo prestamo){
+        int pos = -1;
+        for (int i = 0; i<listaPrestamo.length; i++){
+            if (listaPrestamo[i] == null){
+                listaPrestamo[i] = prestamo;
+                pos = i;
+            }
+        }
+        return pos;
+    }
+    private int consultarPrestamo(int id){
+        int pos = -1;
+        for (int i = 0 ; i<listaPrestamo.length; i++){
+        if(listaPrestamo[i].getId() == id){
+            return i;
+        }
+    }
+        return pos;
+    }
+    
+     private int agregarServicio(ServicioNotificacion servicio){
+        int pos = -1;
+        for (int i = 0; i<listaSN.length; i++){
+            if (listaSN[i] == null){
+                listaSN[i] = servicio;
+                pos = i;
+            }
+        }
+        return pos;
+    }
+    private int consultarServicio(int id){
+        int pos = -1;
+        for (int i = 0 ; i<listaSN.length; i++){
+        if(listaSN[i].getId() == id){
             return i;
         }
     }
@@ -164,19 +224,41 @@ public class GestionBiblioteca {
                     String correo = leerTexto("Correo: ");
                     String codigo = leerTexto("Código del lector: ");
                     lector = new Lector(id, nombre, correo, codigo);
-                    System.out.println("Lector creado correctamente.");
+                    if(this.agregarLector(lector) != -1){
+                        System.out.println("Lector creado correctamente.");
+                    }else{
+                        System.out.println("Lector no fue encontrado correctamente");
+                    }
                     break;
                 case 2:
+                   id = leerEntero("Id del lector: ");
+                    int pos = this.consultarLector(id);
+                    if(pos != -1){
+                        lector = this.listaLector[pos];
+                        mostrarObjeto(lector, "No hay lector registrado");
+                    }else{
+                        System.out.println("No hay lector registrado");
+                    }    
                     mostrarObjeto(lector, "No hay lector registrado.");
                     break;
                 case 3:
+                    id = leerEntero("Id del lector: ");
+                    pos = this.consultarLector(id);
+                    if(pos != -1){
+                        lector = this.listaLector[pos];
+                        mostrarObjeto(lector, "No hay lector registrado");
+                    }else{
+                        lector = null;
+                        System.out.println("No hay lector registrado");
+                    }    
+                    mostrarObjeto(lector, "No hay lector registrado.");
                     if (lector == null) {
                         System.out.println("Primero debe crear el lector.");
                     } else {
                         lector.setId(leerEntero("Nuevo id: "));
                         lector.setNombre(leerTexto("Nuevo nombre: "));
                         lector.setCorreo(leerTexto("Nuevo correo: "));
-                        lector.setCodigoLector(leerTexto("Nuevo código del lector: "));
+                        lector.setCodigoLector(leerTexto("Nuevo codigo de lector: "));
                         System.out.println("Lector actualizado.");
                     }
                     break;
@@ -217,13 +299,35 @@ public class GestionBiblioteca {
                         String fechaDevolucion = leerTexto("Fecha de devolución: ");
                         String estado = leerTexto("Estado: ");
                         prestamo = new Prestamo(id, fechaPrestamo, fechaDevolucion, estado, libro, lector);
-                        System.out.println("Préstamo creado correctamente.");
+                        if(this.agregarLibro(libro) != -1){
+                        System.out.println("Prestamo creado correctamente.");
+                    }else{
+                        System.out.println("Prestamo no encontrado correctamente");
+                    }
                     }
                     break;
                 case 2:
-                    mostrarObjeto(prestamo, "No hay préstamo registrado.");
+                    int idP = leerEntero("Id del Prestamo: ");
+                    int pos = this.consultarPrestamo(idP);
+                    if(pos != -1){
+                        prestamo = this.listaPrestamo[pos];
+                        mostrarObjeto(prestamo, "No hay prestamo registrado");
+                    }else{
+                        System.out.println("No hay prestamo registrado");
+                    }    
+                    mostrarObjeto(prestamo, "No hay prestamo registrado.");
                     break;
                 case 3:
+                    idP = leerEntero("Id del prestamo: ");
+                    pos = this.consultarPrestamo(idP);
+                    if(pos != -1){
+                        prestamo = this.listaPrestamo[pos];
+                        mostrarObjeto(prestamo, "No hay prestamo registrado");
+                    }else{
+                        prestamo = null;
+                        System.out.println("No hay prestamo registrado");
+                    }    
+                    mostrarObjeto(prestamo, "No hay prestamo registrado.");
                     if (prestamo == null) {
                         System.out.println("Primero debe crear el préstamo.");
                     } else {
@@ -274,12 +378,34 @@ public class GestionBiblioteca {
                     String medio = leerTexto("Medio de notificación: ");
                     boolean activo = leerBooleano("¿Activo? (true/false): ");
                     servicio = new ServicioNotificacion(id, nombre, medio, activo);
-                    System.out.println("Servicio creado correctamente.");
+                    if(this.agregarServicio(servicio) != -1){
+                        System.out.println("Servicio creado correctamente.");
+                    }else{
+                        System.out.println("Servicio no encontrado correctamente");
+                    }
                     break;
                 case 2:
+                    int idP = leerEntero("Id del Servicio: ");
+                    int pos = this.consultarServicio(idP);
+                    if(pos != -1){
+                        servicio = this.listaSN[pos];
+                        mostrarObjeto(servicio, "No hay Servicio registrado");
+                    }else{
+                        System.out.println("No hay servicio registrado");
+                    }    
                     mostrarObjeto(servicio, "No hay servicio registrado.");
                     break;
                 case 3:
+                    idP = leerEntero("Id del servicio: ");
+                    pos = this.consultarServicio(idP);
+                    if(pos != -1){
+                        servicio = this.listaSN[pos];
+                        mostrarObjeto(servicio, "No hay servicio registrado");
+                    }else{
+                        servicio = null;
+                        System.out.println("No hay servicio registrado");
+                    }    
+                    mostrarObjeto(prestamo, "No hay servicio registrado.");
                     if (servicio == null) {
                         System.out.println("Primero debe crear el servicio.");
                     } else {
